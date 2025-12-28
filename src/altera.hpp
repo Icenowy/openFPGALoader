@@ -91,6 +91,7 @@ class Altera: public Device, SPIInterface {
 			CYCLONE5_FAMILY  = 2,
 			CYCLONE10_FAMILY = 3,
 			STRATIXV_FAMILY  = 3,
+			ARRIA10_FAMILY   = 5,
 			CYCLONE_MISC     = 10, // Fixme: idcode shared
 			UNKNOWN_FAMILY   = 999
 		};

@@ -45,6 +45,8 @@ Altera::Altera(Jtag *jtag, const std::string &filename,
 	string family = fpga_list[_idcode].family;
 	if (family == "MAX 10") {
 		_fpga_family = MAX10_FAMILY;
+	} else if (family == "Arria 10") {
+		_fpga_family = ARRIA10_FAMILY;
 	} else {
 		_fpga_family = CYCLONE_MISC;  // FIXME
 	}
@@ -110,7 +112,10 @@ void Altera::programMem(RawParser &_bit)
 	_jtag->shiftIR(cmd, NULL, IRLENGTH, Jtag::PAUSE_IR);
 	/* RUNTEST IDLE 12000 TCK ENDSTATE IDLE; */
 	_jtag->set_state(Jtag::RUN_TEST_IDLE);
-	_jtag->toggleClk(1000000/_clk_period);
+	if (_fpga_family == ARRIA10_FAMILY)
+		_jtag->toggleClk(60000000/_clk_period);
+	else
+		_jtag->toggleClk(1000000/_clk_period);
 	/* write */
 	ProgressBar progress("Load SRAM", byte_length, 50, _quiet);
 
